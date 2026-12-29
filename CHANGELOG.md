@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4 - 2026-12-29
+
+- **Security:** raised the minimum Livewire version to 4.4.14 (`livewire/livewire` `^4.4.14`). Livewire 4.3.2 through 4.4.13 is affected by GHSA-cj62-77f8-5j8p (critical, unauthenticated remote code execution via components using `WithPagination`). This package does not use `WithPagination` itself, but consuming applications may register paginated components with the bridge, and the previous constraint allowed vulnerable versions. There is no workaround other than upgrading.
+- Consuming applications must run `composer update trust-medical/same-origin-livewire-bridge livewire/livewire` and confirm that `composer show livewire/livewire` reports 4.4.14 or later. If you believe an application was targeted before upgrading, rotate `APP_KEY` and any credentials stored in its configuration after upgrading.
+- No runtime code changed. `dist/` is unchanged.
+
 ## 0.2.3 - 2026-11-25
 
 - Raised the minimum Livewire version to 4.4.8 (`livewire/livewire` `^4.4.8`). Livewire 4.3.x is affected by GHSA-mhf7-xp6r-6qrc (authorization bypass in `#[Authorize]`) with no 4.3 backport, so 4.3 is no longer supported. Consuming applications on Livewire 4.3 must run `composer update livewire/livewire` (to 4.4.8 or later) when updating this package.
