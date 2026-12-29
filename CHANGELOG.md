@@ -4,6 +4,7 @@
 
 - **Security:** raised the minimum Livewire version to 4.4.14 (`livewire/livewire` `^4.4.14`). Livewire 4.3.2 through 4.4.13 is affected by GHSA-cj62-77f8-5j8p (critical, unauthenticated remote code execution via components using `WithPagination`). This package does not use `WithPagination` itself, but consuming applications may register paginated components with the bridge, and the previous constraint allowed vulnerable versions. There is no workaround other than upgrading.
 - Consuming applications must run `composer update trust-medical/same-origin-livewire-bridge livewire/livewire` and confirm that `composer show livewire/livewire` reports 4.4.14 or later. If you believe an application was targeted before upgrading, rotate `APP_KEY` and any credentials stored in its configuration after upgrading.
+- Updated the development lock files to resolve the remaining `composer audit` / `npm audit` advisories (including `laravel/framework`, `laravel/pint`, `guzzlehttp/*`, `symfony/*`, `vlucas/phpdotenv`, `cross-spawn`, `ws`, `minimatch`, `parse5`). Dev constraint raised to `jsdom` `^29.1.1`, which requires Node.js 20.19+, 22.13+, or 24+ for running the JS tests.
 - No runtime code changed. `dist/` is unchanged.
 
 ## 0.2.3 - 2026-11-25
